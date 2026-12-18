@@ -19,24 +19,12 @@
 ├─ sdk/                    # App 登录 + 控车 SDK（Node.js，参考实现）
 │  ├─ hq_sdk.js            # SDK + CLI
 │  ├─ controls.js          # 59 条控车命令目录
-│  ├─ SDK.md / CONTROLS.md / business-api.md
-│  ├─ login-control-protocol.md
-│  ├─ README.md / package.json
-│  ├─ certs/README.md      # 证书资产说明（不包含证书）
+│  ├─ package.json
 │  └─ examples/quickstart.js
 ├─ tbox/
-│  ├─ README.md
 │  ├─ server/              # Go TSP 服务端 + Docker + Web 控制台 + tboxctl CLI
-│  ├─ legacy-js/           # JS 协议库/mock/自测/配置/Unicorn rootkey 脚本
-│  └─ docs/                # T-Box 协议/PKI/业务消息/3048 分析
-├─ docs/
-│  ├─ architecture.md      # 三条链路：App TSP2 / BFF vs T-Box TSP 替换
-│  ├─ replace-official-cloud.md  # 自有车辆/台架替换方法（含风险/回滚）
-│  ├─ assets-and-credentials.md  # 需要自备的证书/rootkey/设备条件
-│  ├─ verification.md      # 验证矩阵与限制
-│  └─ headunit-3048.md     # 3048 车机分析（脱敏）
+│  └─ legacy-js/           # JS 协议库/mock/自测/配置/Unicorn rootkey 脚本
 ├─ reverse/
-│  ├─ README.md
 │  └─ ghidra_scripts/      # Ghidra 反编译/引用分析辅助脚本
 ├─ LICENSE                 # MIT（仅原创代码/文档）
 ```
@@ -45,11 +33,11 @@
 
 | 组件 | 状态 | 说明 |
 |---|---|---|
-| App SDK（登录/控车） | ✅ 登录、查询、`FIND_VEHICLE` 自有车辆验证；59 条命令目录 | 真实密码/其余控车需自测；证书/设备标识自备；见 [`docs/verification.md`](./docs/verification.md) |
+| App SDK（登录/控车） | ✅ 登录、查询、`FIND_VEHICLE` 自有车辆验证；59 条命令目录 | 真实密码/其余控车需自测；证书/设备标识自备 |
 | Go TSP 服务端 + Web/CLI | ✅ 离线自测/模拟 T-Box/Node 互通通过 | `go test ./...` 通过；**未在真实 T-Box 联调**；Docker 文件已备但本机无 Docker 引擎未实际构建 |
 | JS 旧版协议库/mock | ✅ 20 组单元测试 + 集成通过 | 保留作协议参考与模拟 T-Box；Go 服务端为推荐实现 |
 | T-Box 真实替换 | ❌ 未验证 | 需要 rootkey/写权限/网络；PKI 仅最小应答；RootKey 轮换/OTA 未实现 |
-| 3048 车机 | 📄 仅分析 | 未刷写；GWM 证书不是 T-Box 密钥；见 [`docs/headunit-3048.md`](./docs/headunit-3048.md) |
+| 3048 车机 | 📄 仅分析 | 未刷写；GWM 证书不是 T-Box 密钥 |
 
 ## 快速开始
 
@@ -67,8 +55,6 @@ node hq_sdk.js selftest
 node hq_sdk.js sms-code  <手机号>
 node hq_sdk.js sms-login <手机号> <验证码> [deviceId]
 ```
-
-详见 [`sdk/README.md`](./sdk/README.md)、[`docs/assets-and-credentials.md`](./docs/assets-and-credentials.md)。
 
 > 控车会真实操作车辆；请确认车辆/车主许可。
 
@@ -92,7 +78,6 @@ docker compose up -d --build
 
 ![Web 控制台](tbox/server/docs/ui-screenshot.png)
 
-完整部署与替换步骤见 [`docs/replace-official-cloud.md`](./docs/replace-official-cloud.md)、[`tbox/server/README.md`](./tbox/server/README.md)。
 
 ### C. 旧 JS 协议库自测
 
@@ -104,8 +89,8 @@ node tbox_tsp_selftest.js
 
 ## 推荐使用路线
 
-1. **只做自己的 App/服务器控车、不改 T-Box**：走官方 TSP2 BFF 代理（见 [`docs/architecture.md`](./docs/architecture.md) 路径 A）。风险最低，不需要 rootkey。
-2. **研究 T-Box 直连自建 TSP**：在隔离实验台架按 [`docs/replace-official-cloud.md`](./docs/replace-official-cloud.md) 进行；先 `PKI_MODE=none`、先只读/寻车、备份/回滚齐全。
+1. **只做自己的 App/服务器控车、不改 T-Box**：走官方 TSP2 BFF 代理。风险最低，不需要 rootkey。
+2. **研究 T-Box 直连自建 TSP**：在隔离实验台架进行；先 `PKI_MODE=none`、先只读/寻车、备份/回滚齐全。
 3. **完整替换官方云**：本仓库不提供生产级 eCall/OTA/诊断/证书/运营实现；不建议按“生产替代”使用。
 
 ## 许可
