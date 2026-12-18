@@ -5,6 +5,8 @@
 > **仅限自有账号、自有车辆、实验台架与授权研究。**  
 > 本项目与一汽/红旗及任何车机/T-Box/云服务厂商无关，不是官方 SDK，不是生产云。  
 > 使用前请阅读 [`DISCLAIMER.md`](./DISCLAIMER.md)、[`NOTICE.md`](./NOTICE.md)、[`SECURITY.md`](./SECURITY.md)。
+>
+> **仓库地址**：https://github.com/zhengziyi220-wq/hongqi-research （私有仓库）
 
 ## ⚠️ 重要提示（先看）
 
@@ -12,7 +14,7 @@
 - **车辆控制有真实风险。** 解锁、后备箱、发动机、空调等操作可能造成人身/财产损害；仅在安全环境、车主许可下测试。
 - **替换 T-Box 官方云可能影响 eCall/OTA/远程诊断/防盗/保修等。** 本仓库的 T-Box 服务端是台架/研究实现，**不是生产级替换**，也**未在真实 T-Box 上验证**。
 - **合规风险。** 协议/常量来自对自有 APK/固件的逆向研究，可能受第三方知识产权/条款/法律约束；公开发布前请自行做法律与合规评估。**建议把 T-Box 替换部分放在私有/受控仓库**（见 [`docs/open-source-notes.md`](./docs/open-source-notes.md)）。
-- **当前仅在本地整理，尚未推送到 GitHub。** 推送前请完成 secret 扫描与人工 review。
+- **当前已推送到 GitHub 私有仓库**（`zhengziyi220-wq/hongqi-research`），推送前已做 secret 扫描与人工 review。仓库当前为 private，转 public 前请重新做合规评估与 secret 复查。
 
 ## 目录
 
@@ -21,11 +23,13 @@
 ├─ sdk/                    # App 登录 + 控车 SDK（Node.js，参考实现）
 │  ├─ hq_sdk.js            # SDK + CLI
 │  ├─ controls.js          # 59 条控车命令目录
-│  ├─ SDK.md / CONTROLS.md
+│  ├─ SDK.md / CONTROLS.md / business-api.md
 │  ├─ login-control-protocol.md
+│  ├─ README.md / package.json
 │  ├─ certs/README.md      # 证书资产说明（不包含证书）
 │  └─ examples/quickstart.js
 ├─ tbox/
+│  ├─ README.md
 │  ├─ server/              # Go TSP 服务端 + Docker + Web 控制台 + tboxctl CLI
 │  ├─ legacy-js/           # JS 协议库/mock/自测/配置/Unicorn rootkey 脚本
 │  └─ docs/                # T-Box 协议/PKI/业务消息/3048 分析
@@ -36,7 +40,9 @@
 │  ├─ verification.md      # 验证矩阵与限制
 │  ├─ headunit-3048.md     # 3048 车机分析（脱敏）
 │  └─ open-source-notes.md # 脱敏说明 + 发布清单
-├─ reverse/ghidra_scripts/ # Ghidra 反编译/引用分析辅助脚本
+├─ reverse/
+│  ├─ README.md
+│  └─ ghidra_scripts/      # Ghidra 反编译/引用分析辅助脚本
 ├─ LICENSE                 # MIT（仅原创代码/文档；第三方/逆向内容见 NOTICE）
 ├─ NOTICE.md / DISCLAIMER.md / SECURITY.md / CONTRIBUTING.md
 ```
@@ -134,4 +140,4 @@ node tbox_tsp_selftest.js
 
 ## 发布状态
 
-当前为**本地整理版本**；尚未 push 到 GitHub。发布检查、拆分建议和命令见 [`docs/open-source-notes.md`](./docs/open-source-notes.md)。
+当前已 push 到 GitHub **私有仓库** [`zhengziyi220-wq/hongqi-research`](https://github.com/zhengziyi220-wq/hongqi-research)（`main` 分支）。发布前的检查清单、拆分建议和命令见 [`docs/open-source-notes.md`](./docs/open-source-notes.md)；若改为 public，请先完成其中的法律/合规评估与 secret 复查。
