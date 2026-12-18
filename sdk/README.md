@@ -22,7 +22,6 @@
 - [`docs/verification.md`](../docs/verification.md)：验证状态矩阵（哪些真实验证、哪些仅协议/目录）
 - [`docs/assets-and-credentials.md`](../docs/assets-and-credentials.md)：证书/设备标识/账号资产说明
 - [`login-control-protocol.md`](./login-control-protocol.md)：登录/控车协议文档
-- [`DISCLAIMER.md`](../DISCLAIMER.md)、[`SECURITY.md`](../SECURITY.md)
 
 ## 2. 前置资产（仓库不包含）
 
@@ -139,7 +138,7 @@ const r = await c.control('FIND_VEHICLE', 'OPEN', {
 ## 5. 安全与边界
 
 - 登录/控车会访问真实一汽 TSP2 网关；不要对非授权账号/车辆使用；
-- 控车命令（解锁、后备箱、发动机、空调等）有真实车辆风险；先读 [`../DISCLAIMER.md`](../DISCLAIMER.md)；
+- 控车命令（解锁、后备箱、发动机、空调等）有真实车辆风险；
 - 不要把 `HQ_TOKEN`、`grayRefreshToken`、证书、密码、`deviceId`、VIN、手机号写入仓库；
 - 协议/常量可能随 App/网关更新而变化；本项目不保证长期兼容；
 - 本仓库不是官方 SDK，不提供任何担保。

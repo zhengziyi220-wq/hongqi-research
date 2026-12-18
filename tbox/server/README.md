@@ -4,7 +4,7 @@
 
 > **仅用于自有车辆/实验台架。** 不要用于非授权车辆、公共道路车辆，不要连接一汽生产服务。
 > 这是协议研究/台架 mock，不是生产云：PKI 证书签发、RootKey 轮换、Upgrade/OTA、完整业务消息与生产级安全/高可用尚未实现。
-> 测试中的 VIN/rootkey 是**合成值**（不是任何真实 T-Box 的 rootkey）；真实台架请生成新的 rootkey，并阅读 [`../../docs/assets-and-credentials.md`](../../docs/assets-and-credentials.md) 与 [`../../DISCLAIMER.md`](../../DISCLAIMER.md)。
+> 测试中的 VIN/rootkey 是**合成值**（不是任何真实 T-Box 的 rootkey）；真实台架请生成新的 rootkey，并阅读 [`../../docs/assets-and-credentials.md`](../../docs/assets-and-credentials.md)。
 
 协议逆向报告：
 

@@ -1,6 +1,6 @@
 # T-Box 协议研究与台架服务端
 
-> **仅限自有 T-Box/实验台架/授权研究。** 先读 [`../DISCLAIMER.md`](../DISCLAIMER.md)。
+> **仅限自有 T-Box/实验台架/授权研究。**
 > 本目录不包含 T-Box 固件、rootkey、QSEE 数据或真实设备数据。
 
 ## 内容

@@ -4,8 +4,6 @@
 
 > **仅限自有账号、自有车辆、实验台架与授权研究。**  
 > 本项目与一汽/红旗及任何车机/T-Box/云服务厂商无关，不是官方 SDK，不是生产云。  
-> 使用前请阅读 [`DISCLAIMER.md`](./DISCLAIMER.md)、[`NOTICE.md`](./NOTICE.md)、[`SECURITY.md`](./SECURITY.md)。
->
 > **仓库地址**：https://github.com/zhengziyi220-wq/hongqi-research （私有仓库）
 
 ## ⚠️ 重要提示（先看）
@@ -42,8 +40,7 @@
 ├─ reverse/
 │  ├─ README.md
 │  └─ ghidra_scripts/      # Ghidra 反编译/引用分析辅助脚本
-├─ LICENSE                 # MIT（仅原创代码/文档；第三方/逆向内容见 NOTICE）
-├─ NOTICE.md / DISCLAIMER.md / SECURITY.md / CONTRIBUTING.md
+├─ LICENSE                 # MIT（仅原创代码/文档）
 ```
 
 ## 组件状态
@@ -75,7 +72,7 @@ node hq_sdk.js sms-login <手机号> <验证码> [deviceId]
 
 详见 [`sdk/README.md`](./sdk/README.md)、[`docs/assets-and-credentials.md`](./docs/assets-and-credentials.md)。
 
-> 控车会真实操作车辆；先读 [`DISCLAIMER.md`](./DISCLAIMER.md)，并确认车辆/车主许可。
+> 控车会真实操作车辆；请确认车辆/车主许可。
 
 ### B. T-Box 台架服务端（Go + Docker）
 
@@ -116,4 +113,4 @@ node tbox_tsp_selftest.js
 ## 许可
 
 - 我们原创的代码/文档采用 [MIT](./LICENSE)；
-- 逆向得到的协议/常量、第三方商标/材料不在授权范围内，详见 [`NOTICE.md`](./NOTICE.md)。
+- 逆向得到的协议/常量、第三方商标/材料不在授权范围内。
