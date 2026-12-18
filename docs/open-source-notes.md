@@ -57,6 +57,21 @@
 
 当前仓库把两部分放在一起，便于你自行拆分。
 
+### 如果要做“含私有证书资产”的 private 仓库
+
+当前本地工作副本中的 `sdk/certs/` 已经放了被 `.gitignore` 忽略的 App 默认证书/CA/`pfx.pass`/`device_id`，因此本地 SDK 可以开箱运行；它们**不会**进入 public 主分支。
+
+如需让一个 **private** 仓库包含这些资产（不建议公开），请在**独立的 private 仓库/分支**中操作，并确认成员/权限/历史：
+
+```bash
+# 仅在 private 仓库中执行；不要在 public 仓库执行
+git add -f sdk/certs/appdefault.pfx sdk/certs/ca_bundle.pem sdk/certs/fawtrustcas-online.bks \
+  sdk/certs/client_cert.pem sdk/certs/client_key.pem sdk/certs/pfx.pass sdk/certs/device_id
+git commit -m "Private assets for local lab SDK (DO NOT PUBLISH)"
+```
+
+再次提醒：`appdefault.pfx`/`client_key.pem` 是共享应用客户端私钥；`device_id` 是设备/账号标识；`pfx.pass` 是证书密码。公开会导致证书/设备被滥用、账号风险和法律/合规问题。
+
 ## 5. 实际推送步骤
 
 本仓库已在本地初始化 git 并 commit；**尚未推送到 GitHub**（当前环境没有 GitHub CLI/凭据，且公开发布前建议先人工 review）。
