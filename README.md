@@ -8,7 +8,7 @@
 
 ## ⚠️ 重要提示（先看）
 
-- **本仓库不包含任何证书、私钥、密码、token、rootkey、APK、固件或用户数据。** 登录 SDK 需要你自行提供合法证书/设备标识；T-Box 替换需要你自行解决自有 T-Box 的 rootkey 与写权限。
+- **本仓库为私有仓库，包含 App 客户端证书/私钥/CA/密码与 deviceId**（位于 `sdk/certs/`），仅供自有账号/车辆/授权实验使用；**不含真实 rootkey、token、APK、固件或用户个人数据**。T-Box 替换仍需你自行解决自有 T-Box 的 rootkey 与写权限。
 - **车辆控制有真实风险。** 解锁、后备箱、发动机、空调等操作可能造成人身/财产损害；仅在安全环境、车主许可下测试。
 - **替换 T-Box 官方云可能影响 eCall/OTA/远程诊断/防盗/保修等。** 本仓库的 T-Box 服务端是台架/研究实现，**不是生产级替换**。
 
@@ -20,6 +20,11 @@
 │  ├─ hq_sdk.js            # SDK + CLI
 │  ├─ controls.js          # 59 条控车命令目录
 │  ├─ package.json
+│  ├─ certs/               # 私有证书资产（仅本私有仓库）
+│  │  ├─ appdefault.pfx / pfx.pass
+│  │  ├─ ca_bundle.pem / fawtrustcas-online.bks
+│  │  ├─ client_cert.pem / client_key.pem
+│  │  └─ device_id
 │  └─ examples/quickstart.js
 ├─ tbox/
 │  ├─ server/              # Go TSP 服务端 + Docker + Web 控制台 + tboxctl CLI
@@ -44,16 +49,18 @@
 
 ```bash
 cd sdk
-# 提供你自己的证书、密码、CA、deviceId（仓库不包含）：
-export HQ_PFX_PATH=/path/to/your/appdefault.pfx
-export HQ_PFX_PASS='<your-pfx-password>'
-export HQ_CA_PATH=/path/to/your/ca_bundle.pem
-export HQ_DEVICE_ID='<your-App-deviceId>'
-
+# 证书/CA/密码/deviceId 已在 sdk/certs/，SDK 自动加载，无需再设环境变量
 node hq_sdk.js selftest
+
+# 真实登录/控车仍需你自己的账号与 token：
+export HQ_TOKEN='<your-token>'
+export HQ_VIN='<your-vin>'
+node hq_sdk.js commands
 node hq_sdk.js sms-code  <手机号>
 node hq_sdk.js sms-login <手机号> <验证码> [deviceId]
 ```
+
+> 若要用自己的证书覆盖仓库内资产，可用 `HQ_CERT_DIR` / `HQ_PFX_PATH` / `HQ_PFX_PASS` / `HQ_CA_PATH` / `HQ_DEVICE_ID` 指定路径。
 
 > 控车会真实操作车辆；请确认车辆/车主许可。
 
