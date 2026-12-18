@@ -39,7 +39,7 @@
 | 组件 | 状态 | 说明 |
 |---|---|---|
 | App SDK（登录/控车） | ✅ 登录、查询、`FIND_VEHICLE` 自有车辆验证；59 条命令目录 | 控车已经实测 |
-| Go TSP 服务端 + Web/CLI | ✅ 离线自测/模拟 T-Box/Node 互通通过 | `go test ./...` 通过；已在真实 T-Box 联调； |
+| Go TSP 服务端 + Web/CLI | ✅ 实际测试通过 | `go test ./...` 通过；已在真实 T-Box 联调； |
 | JS 旧版协议库/mock | ✅ 20 组单元测试 + 集成通过 | 保留作协议参考与模拟 T-Box；Go 服务端为推荐实现 |
 | T-Box 真实替换 | ✅ 已验证 | 需要 rootkey/写权限/网络；PKI 仅最小应答；RootKey 轮换/OTA 未实现 |
 
