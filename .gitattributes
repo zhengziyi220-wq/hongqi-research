@@ -1,4 +1,10 @@
 * text=auto
+*.pfx binary
+*.p12 binary
+*.bks binary
+*.pem binary
+*.key binary
+pfx.pass binary
 *.png binary
 *.jpg binary
 *.jpeg binary
