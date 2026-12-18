@@ -1,0 +1,45 @@
+services:
+  tbox-tsp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hq/tbox-tsp-server:0.1.0
+    container_name: hq-tbox-tsp
+    restart: unless-stopped
+    ports:
+      # T-Box -> TSP: must be reachable from the T-Box's network/4G APN.
+      - "1088:1088"
+      # Control API: published on host loopback only. Put HTTPS/auth in front
+      # before exposing it to anything else.
+      - "127.0.0.1:8080:8080"
+    environment:
+      TZ: Asia/Shanghai
+      TSP_LISTEN: ":1088"
+      HTTP_BIND: "0.0.0.0:8080"
+      # Rootkey is persisted in the named volume. If ROOTKEY is set, it wins.
+      ROOTKEY_FILE: /data/rootkey.conf
+      ROOTKEY: ${ROOTKEY:-}
+      AES_KEY: ${AES_KEY:-}
+      # Optional 32-hex fixed session key; normally leave empty (random per auth).
+      SESSION_KEY: ${SESSION_KEY:-}
+      PKI_MODE: ${PKI_MODE:-none}
+      ENCRYPT_DOWNLINK: ${ENCRYPT_DOWNLINK:-false}
+      AUTO_ACK: ${AUTO_ACK:-true}
+      CONTROL_API_KEY: ${CONTROL_API_KEY:-}
+      ON_AUTH: ${ON_AUTH:-}
+      OUR_HOST: ${OUR_HOST:-}
+      OUR_IP: ${OUR_IP:-}
+      OUR_PORT: ${OUR_PORT:-1088}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      LOG_FORMAT: ${LOG_FORMAT:-json}
+    volumes:
+      - tbox-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  tbox-data:

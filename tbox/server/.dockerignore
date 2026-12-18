@@ -1,0 +1,10 @@
+.git
+.gitignore
+bin/
+tbox-tsp-server
+tbox-tsp-server.exe
+*.test
+data/
+rootkey.conf
+*.log
+*.exe

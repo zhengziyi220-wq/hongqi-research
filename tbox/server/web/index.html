@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <title>T-Box 控制台 · tbox-tsp-server</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">HQ</div>
+      <div>
+        <h1>T-Box 控制台</h1>
+        <p class="sub">tbox-tsp-server · 台架控制客户端</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="connBadge" class="badge badge-unknown">连接中…</span>
+      <label class="switch" title="每 2 秒刷新 /status">
+        <input type="checkbox" id="autoRefresh" checked>
+        <span>自动刷新</span>
+      </label>
+      <button class="btn btn-ghost" id="refreshBtn" type="button">刷新</button>
+    </div>
+  </header>
+
+  <div class="warning" role="note">
+    <strong>仅限自有车辆 / 实验台架。</strong>
+    操作前确认车辆处于安全状态；解锁、后备箱、发动机等操作会弹出确认。不要把本页面暴露到公网。
+  </div>
+
+  <main class="layout">
+    <section class="col-main">
+      <div class="card">
+        <div class="card-head">
+          <h2>车辆与连接</h2>
+          <span class="hint" id="keyHint"></span>
+        </div>
+        <div class="vehicle-grid">
+          <div class="kv"><span>VIN</span><code id="vehicleVin">—</code></div>
+          <div class="kv"><span>IMEI</span><code id="vehicleImei">—</code></div>
+          <div class="kv"><span>ICCID</span><code id="vehicleIccid">—</code></div>
+          <div class="kv"><span>IVI_SN</span><code id="vehicleIvi">—</code></div>
+          <div class="kv"><span>TBox_SN</span><code id="vehicleTbox">—</code></div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><span>连接状态</span><strong id="stateText">—</strong></div>
+          <div class="metric"><span>已认证</span><strong id="authText">—</strong></div>
+          <div class="metric"><span>证书状态</span><strong id="certText">—</strong></div>
+          <div class="metric"><span>PKI 模式</span><strong id="pkiText">—</strong></div>
+          <div class="metric"><span>最近心跳</span><strong id="heartbeatText">—</strong></div>
+          <div class="metric"><span>运行时长</span><strong id="uptimeText">—</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>车辆控制</h2>
+          <span class="hint">RtCtrlCmdDown TLV</span>
+        </div>
+        <div class="btn-grid">
+          <button class="btn btn-primary" type="button" data-command="lock">锁车</button>
+          <button class="btn btn-warn" type="button" data-command="unlock" data-confirm="确认解锁车辆？">解锁</button>
+          <button class="btn" type="button" data-command="find">寻车 / 定位</button>
+          <button class="btn" type="button" data-command="light" data-value="1">闪灯</button>
+          <button class="btn" type="button" data-command="light" data-value="0">关灯</button>
+          <button class="btn btn-danger" type="button" data-command="trunk" data-value="1" data-confirm="确认打开后备箱？">后备箱开</button>
+          <button class="btn" type="button" data-command="trunk" data-value="0" data-confirm="确认关闭后备箱？">后备箱关</button>
+        </div>
+        <p class="note">值语义以实车/逆向为准；首次实车测试建议先发“寻车 / 定位”或无风险查询。</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>空调</h2>
+          <span class="hint">AC 系列 TLV</span>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary" type="button" data-command="ac_on">空调开</button>
+          <button class="btn" type="button" data-command="ac_off">空调关</button>
+        </div>
+        <div class="row inline-form">
+          <label for="acTemp">温度值</label>
+          <input id="acTemp" type="number" min="0" max="255" value="24" inputmode="numeric">
+          <button class="btn" type="button" id="acTempBtn">设置温度</button>
+          <span class="note">T-Box 侧映射：temp = 0x9b + 5*(value&amp;0x7f)，具体以实车为准。</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>发动机 / 座椅</h2>
+          <span class="hint">高风险操作需确认</span>
+        </div>
+        <div class="row">
+          <button class="btn btn-danger" type="button" data-command="engine_on" data-confirm="确认远程启动发动机？">发动机启动</button>
+          <button class="btn" type="button" data-command="engine_off" data-confirm="确认远程熄火？">发动机熄火</button>
+        </div>
+        <div class="row inline-form">
+          <label for="seatDriverVal">主驾座椅</label>
+          <select id="seatDriverVal">
+            <option value="0">关 (0)</option>
+            <option value="1">开 (1)</option>
+          </select>
+          <button class="btn" type="button" data-seat="driver" data-confirm="确认操作主驾座椅？">设置主驾</button>
+          <label for="seatPassengerVal">副驾座椅</label>
+          <select id="seatPassengerVal">
+            <option value="0">关 (0)</option>
+            <option value="1">开 (1)</option>
+          </select>
+          <button class="btn" type="button" data-seat="passenger" data-confirm="确认操作副驾座椅？">设置副驾</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>查询</h2>
+          <span class="hint">Cond / Location</span>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" id="condBaseBtn">基础车况查询</button>
+          <button class="btn" type="button" id="locationBaseBtn">位置查询</button>
+        </div>
+        <div class="row inline-form">
+          <label for="condHex">Cond hex</label>
+          <input id="condHex" type="text" placeholder="例如 000000010000">
+          <button class="btn" type="button" id="condHexBtn">发送 Cond</button>
+        </div>
+        <div class="row inline-form">
+          <label for="locationHex">Location hex</label>
+          <input id="locationHex" type="text" placeholder="例如 00000001000100">
+          <button class="btn" type="button" id="locationHexBtn">发送 Location</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>高级</h2>
+          <span class="hint">原始 TLV / RtSet / Diag</span>
+        </div>
+        <div class="row inline-form">
+          <label for="rawTlv">TLV</label>
+          <input id="rawTlv" type="text" placeholder="1,1 20,1 22,24">
+          <button class="btn" type="button" id="rawTlvBtn">发送 TLV</button>
+        </div>
+        <div class="row inline-form">
+          <label for="rtSetInput">RtSet</label>
+          <input id="rtSetInput" type="text" placeholder="12,32 0,16">
+          <button class="btn" type="button" id="rtSetBtn">发送 RtSet</button>
+        </div>
+        <div class="row inline-form">
+          <label for="diagHex">Diag hex</label>
+          <input id="diagHex" type="text" placeholder="010203">
+          <button class="btn" type="button" id="diagHexBtn">发送 Diag</button>
+        </div>
+        <p class="note">格式：逗号分隔的 <code>type,value</code>（0–255），或纯 hex。高级接口不替代实车验证。</p>
+      </div>
+    </section>
+
+    <aside class="col-side">
+      <div class="card">
+        <div class="card-head">
+          <h2>访问设置</h2>
+        </div>
+        <details id="settings" open>
+          <summary>API Key（服务端设置了 CONTROL_API_KEY 时必填）</summary>
+          <div class="form-col">
+            <label for="apiKeyInput">X-API-Key / Bearer</label>
+            <input id="apiKeyInput" type="password" autocomplete="off" placeholder="粘贴服务端 CONTROL_API_KEY">
+            <div class="row">
+              <button class="btn btn-primary" type="button" id="saveKeyBtn">保存到本会话</button>
+              <button class="btn btn-ghost" type="button" id="clearKeyBtn">清除</button>
+            </div>
+            <p class="note" id="keyStatus">仅保存在当前浏览器标签页的 sessionStorage，不写入服务端。</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>最近结果</h2>
+          <span class="hint">T-Box 上行</span>
+        </div>
+        <div class="result-list">
+          <div class="result"><span>RtCtrl Notify</span><code id="lastNotify">—</code></div>
+          <div class="result"><span>Cond</span><code id="lastCond">—</code></div>
+          <div class="result"><span>RtSet</span><code id="lastRtSet">—</code></div>
+          <div class="result"><span>Location</span><code id="lastLocation">—</code></div>
+          <div class="result"><span>Diag</span><code id="lastDiag">—</code></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>操作日志</h2>
+          <button class="btn btn-ghost btn-small" type="button" id="clearLogBtn">清空</button>
+        </div>
+        <ol id="logList" class="log-list" aria-live="polite"></ol>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>tbox-tsp-server control client</span>
+    <span>本地/台架使用 · 需遵守授权与安全规范</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/ui/app.js"></script>
+</body>
+</html>

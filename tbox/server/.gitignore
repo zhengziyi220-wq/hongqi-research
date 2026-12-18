@@ -1,0 +1,6 @@
+/bin/
+/rootkey.conf
+/data/
+/.env
+*.exe
+*.log

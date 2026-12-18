@@ -1,0 +1,40 @@
+# credentials / private assets
+certs/*
+!certs/README.md
+*.pfx
+*.p12
+*.bks
+*.pem
+*.key
+*.der
+rootkey.conf
+*.jks
+.env
+.env.*
+!.env.example
+
+# runtime / build output
+bin/
+data/
+*.exe
+*.log
+*.test
+
+# firmware / app packages / device dumps
+*.apk
+*.zip
+*.img
+*.bin
+*.so
+*.dex
+*.cdex
+*_memscan*
+sdk_session.json
+orig_data/
+orig_sd/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
