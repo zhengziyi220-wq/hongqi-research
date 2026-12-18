@@ -14,7 +14,6 @@
 - **车辆控制有真实风险。** 解锁、后备箱、发动机、空调等操作可能造成人身/财产损害；仅在安全环境、车主许可下测试。
 - **替换 T-Box 官方云可能影响 eCall/OTA/远程诊断/防盗/保修等。** 本仓库的 T-Box 服务端是台架/研究实现，**不是生产级替换**，也**未在真实 T-Box 上验证**。
 - **合规风险。** 协议/常量来自对自有 APK/固件的逆向研究，可能受第三方知识产权/条款/法律约束；公开发布前请自行做法律与合规评估。**建议把 T-Box 替换部分放在私有/受控仓库**（见 [`docs/open-source-notes.md`](./docs/open-source-notes.md)）。
-- **当前已推送到 GitHub 私有仓库**（`zhengziyi220-wq/hongqi-research`），推送前已做 secret 扫描与人工 review。仓库当前为 private，转 public 前请重新做合规评估与 secret 复查。
 
 ## 目录
 
@@ -114,30 +113,7 @@ node tbox_tsp_selftest.js
 2. **研究 T-Box 直连自建 TSP**：在隔离实验台架按 [`docs/replace-official-cloud.md`](./docs/replace-official-cloud.md) 进行；先 `PKI_MODE=none`、先只读/寻车、备份/回滚齐全。
 3. **完整替换官方云**：本仓库不提供生产级 eCall/OTA/诊断/证书/运营实现；不建议按“生产替代”使用。
 
-## 不包含的内容
-
-- 红旗智联 APK、3048 车机包、T-Box 固件、解包/反编译/反虚拟化产物；
-- App 默认证书/私钥、用户证书/私钥、CA 文件、P10/P12/BKS、证书密码；
-- 真实 rootkey、`rootkey.conf`、QSEE 数据、T-Box 设备 dump；
-- 真实账号手机号/VIN/IMEI/deviceId/token/PIN/位置/设备数据；
-- 第三方 APK/作者证书/账号/PIN、SDK 清单原始数据、探测脚本、Frida 日志等。
-
-详见 [`docs/open-source-notes.md`](./docs/open-source-notes.md)。
-
-## 安全与合规
-
-- 不要把 rootkey、证书、token、API Key、VIN/手机号等提交到仓库或公开；
-- 控制 API 默认绑定 `127.0.0.1`；远程访问需 HTTPS 反向代理 + 强 API Key + 网络隔离；
-- T-Box TSP 为裸 TCP 自定义协议，不含 TLS；只在隔离实验网络使用；
-- 替换 T-Box 官方云前先备份、确认回滚，并评估 eCall/OTA/保险/保修/法规影响；
-- 本项目不提供法律意见；发布/使用前请咨询专业人士。
-
 ## 许可
 
 - 我们原创的代码/文档采用 [MIT](./LICENSE)；
-- 逆向得到的协议/常量、第三方商标/材料不在授权范围内，详见 [`NOTICE.md`](./NOTICE.md)；
-- 仓库内未包含任何第三方专有二进制/证书/固件。
-
-## 发布状态
-
-当前已 push 到 GitHub **私有仓库** [`zhengziyi220-wq/hongqi-research`](https://github.com/zhengziyi220-wq/hongqi-research)（`main` 分支）。发布前的检查清单、拆分建议和命令见 [`docs/open-source-notes.md`](./docs/open-source-notes.md)；若改为 public，请先完成其中的法律/合规评估与 secret 复查。
+- 逆向得到的协议/常量、第三方商标/材料不在授权范围内，详见 [`NOTICE.md`](./NOTICE.md)。
