@@ -16,6 +16,20 @@
 
 如果使用用户证书登录/mTLS，也可通过 `pfxPath` / `pfxPass` 指向你自己的用户证书 P12。
 
+## 可选：本地自动加载（私有环境）
+
+`hq_sdk.js` 还支持从 `certs/` 目录自动读取以下**被 `.gitignore` 忽略**的本地文件（公开仓库不包含）：
+
+| 本地文件 | 对应配置 |
+|---|---|
+| `certs/pfx.pass` | `pfxPass`（P12 密码） |
+| `certs/device_id` | `deviceId`（登录用，通常 `<40hex>tsp2`） |
+| `certs/control_device_id` | 控车专用 deviceId（可选，不带 `tsp2` 的 40 hex） |
+
+优先级：显式参数 > 环境变量 > `certs/` 本地文件。  
+这样可以在**不把证书/密码/deviceId 提交到 git** 的前提下，让本地工作副本开箱运行 SDK。
+私有环境请把 `sdk/certs/` 整个目录妥善保管；不要 public push（除非你已明确评估并要求提交私有仓库）。
+
 ## 不要提交
 
 `.gitignore` 已排除 `certs/*`、`*.pfx`、`*.p12`、`*.bks`、`*.pem`、`*.key`、`*.der`、`rootkey.conf`、`.env` 等。

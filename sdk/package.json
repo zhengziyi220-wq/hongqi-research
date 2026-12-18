@@ -1,6 +1,6 @@
 {
   "name": "hongqi-sdk-research",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Research/reference Node.js login and control SDK for authorized own-vehicle testing. Certificates and account data are NOT included.",
   "license": "MIT",

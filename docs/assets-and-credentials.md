@@ -16,6 +16,8 @@
 **仓库不提供** App 默认客户端证书、CA 链、用户证书/私钥、证书密码或任何账号数据。  
 请仅使用你合法拥有/获授权使用的证书与账号；不要使用他人的证书或账号。
 
+**本地私有副本/资产包**（不随 public 仓库发布）可以把 App 默认证书、CA、`pfx.pass`、`device_id` 放到 `sdk/certs/`（ignored），SDK 会自动加载；详见 [`sdk/certs/README.md`](../sdk/certs/README.md)。不要把私有资产包提交到 public GitHub；如果用于 private 仓库，请自行评估并确认 Git 历史中无泄露。
+
 相关文档：
 
 - [`sdk/README.md`](../sdk/README.md)

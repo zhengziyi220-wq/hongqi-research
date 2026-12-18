@@ -1,7 +1,7 @@
 # 红旗智联登录 + 控车 SDK（Node.js 参考实现）
 
 > **仅限自有账号/自有车辆/授权研究。** 不要用于非授权车辆或账号。
-> 本目录**不包含任何证书、私钥、token、账号、VIN、手机号或设备标识**；运行时需由使用者提供自己的合法资产。
+> **公开仓库不包含任何证书、私钥、token、账号、VIN、手机号或设备标识**；本地私有工作副本可在 `sdk/certs/` 下放置被 `.gitignore` 忽略的私有资产（详见 [`certs/README.md`](./certs/README.md)）。
 
 ## 1. 包含内容
 
@@ -56,6 +56,21 @@ const c = new HqClient({
   deviceId: process.env.HQ_DEVICE_ID,
 });
 ```
+
+### 本地自动加载（适合私有工作副本）
+
+公开仓库不包含证书/密码/deviceId，但本地私有环境可以把它们放在 `sdk/certs/`（已被 `.gitignore` 忽略）：
+
+```text
+sdk/certs/appdefault.pfx   # 你的合法客户端证书
+sdk/certs/ca_bundle.pem    # 你的 CA 链
+sdk/certs/pfx.pass         # 证书密码（对应 HQ_PFX_PASS）
+sdk/certs/device_id        # 你的 App deviceId（对应 HQ_DEVICE_ID，通常 <40hex>tsp2）
+```
+
+`hq_sdk.js` 会自动读取 `pfx.pass` / `device_id`；如果文件不在，则回落到环境变量/参数。  
+本仓库的本地私有工作副本已放入 App 默认证书、CA、`pfx.pass` 与 `device_id`，因此可直接运行 `node hq_sdk.js selftest`（dummy 账号）验证；这些文件不会进入公开 Git 仓库。
+**不要把 `sdk/certs/` 下的私有文件提交到 public GitHub 仓库。**
 
 ## 3. 快速开始
 

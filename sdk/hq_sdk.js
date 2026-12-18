@@ -13,6 +13,9 @@
  * 运行前请通过 --cert-dir / --pfx-path / --pfx-pass / --ca-path 或环境变量
  * HQ_CERT_DIR / HQ_PFX_PATH / HQ_PFX_PASS / HQ_CA_PATH 提供你自己合法获取的
  * 客户端证书与信任链；不要提交/公开任何私钥、用户证书、rootkey 或 token。
+ *
+ * 本地私有环境可在 certs/ 下放置被 .gitignore 忽略的 pfx.pass / device_id，
+ * SDK 会自动读取作为默认值（公开仓库不包含这些文件）。
  */
 'use strict';
 
@@ -61,6 +64,10 @@ function hmacSha1Hex(key, data) {
   return crypto.createHmac('sha1', key).update(data).digest('hex');
 }
 
+function readTrimmedFile(p) {
+  try { return fs.readFileSync(p, 'utf8').trim(); } catch (_) { return ''; }
+}
+
 function randomNonce() {
   return crypto.randomBytes(16).toString('hex'); // 32 hex
 }
@@ -70,10 +77,10 @@ class HqClient {
     this.opts = Object.assign({}, DEFAULTS, opts);
     this.certDir = opts.certDir || process.env.HQ_CERT_DIR || path.join(__dirname, 'certs');
     this.pfxPath = opts.pfxPath || process.env.HQ_PFX_PATH || path.join(this.certDir, 'appdefault.pfx');
-    this.pfxPass = opts.pfxPass || process.env.HQ_PFX_PASS || '';
+    this.pfxPass = opts.pfxPass || process.env.HQ_PFX_PASS || readTrimmedFile(path.join(this.certDir, 'pfx.pass'));
     this.caPath = opts.caPath || process.env.HQ_CA_PATH || path.join(this.certDir, 'ca_bundle.pem');
-    this.deviceId = opts.deviceId || process.env.HQ_DEVICE_ID || '';
-    this.controlDeviceId = opts.controlDeviceId || process.env.HQ_CONTROL_DEVICE_ID || '';
+    this.deviceId = opts.deviceId || process.env.HQ_DEVICE_ID || readTrimmedFile(path.join(this.certDir, 'device_id'));
+    this.controlDeviceId = opts.controlDeviceId || process.env.HQ_CONTROL_DEVICE_ID || readTrimmedFile(path.join(this.certDir, 'control_device_id'));
     this.token = opts.token || process.env.HQ_TOKEN || '';
     this.grayRefreshToken = opts.refreshToken || process.env.HQ_REFRESH_TOKEN || '';
     this.aid = opts.aid || process.env.HQ_AID || '';
@@ -836,7 +843,7 @@ deviceId is required for login/control; certificates are not included in this re
   }
   if (cmd === 'selftest') {
     const r = await c.passwordLogin('13800138000', 'Test123456', {
-      deviceId: process.env.HQ_DEVICE_ID || '0000000000000000000000000000000000000000tsp2',
+      deviceId: c.deviceId || process.env.HQ_DEVICE_ID || '0000000000000000000000000000000000000000tsp2',
     });
     console.log(JSON.stringify(r, null, 2));
     if (r.status !== 200 || !r.json || r.json.statusCode !== '12025226') process.exitCode = 1;

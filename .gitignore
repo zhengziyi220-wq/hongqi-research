@@ -1,6 +1,13 @@
 # credentials / private assets
 certs/*
 !certs/README.md
+sdk/certs/*
+!sdk/certs/README.md
+pfx.pass
+device_id
+control_device_id
+private-assets/
+hongqi-research-private*/
 *.pfx
 *.p12
 *.bks
