@@ -1,6 +1,6 @@
 # 验证状态与已知限制
 
-> 最后整理：2026-12-18。状态只代表当时在自有设备/实验环境的结果，不构成对任何车辆/账号/环境的保证。
+> 最后整理：2026-12-18。
 
 ## 1. App 登录 + 控车（SDK）
 
@@ -18,7 +18,7 @@
 
 > 注意：测试时车辆若处于启动/通电状态，车端可能拒绝远程控制（例如 `VEH.HMI.0099`）；这不等于协议失败。请在安全、熄火、锁车条件下按需测试。
 
-> 2026-12-18 复测：使用本地私有 `sdk/certs/` 中的 App 默认证书/CA/密码/deviceId，`node hq_sdk.js selftest` 返回 HTTP 200 / `12025226`（dummy 账号），说明“证书自动加载 + mTLS + 签名”链路可用。公开仓库本身不包含这些私有资产。
+> 2026-12-18 复测：使用本地私有 `sdk/certs/` 中的 App 默认证书/CA/密码/deviceId，`node hq_sdk.js selftest` 返回 HTTP 200 / `12025226`（dummy 账号），说明“证书自动加载 + mTLS + 签名”链路可用。
 
 ## 2. T-Box 协议 / 替换云服务端
 
@@ -86,5 +86,4 @@ node --check tbox_tsp_proto.js
 - PKI 真实证书申请/安装、`CertReqResultDown` 的真实数据语义；
 - RootKey 轮换、Upgrade/OTA；
 - `Cond` 非 base 查询、`Location` 返回字段、`RtSet` 各 type 语义、`Diag`/`VehicleCondUp` 具体内容；
-- 生产级部署/安全/监控/回滚；
-- 法务与合规评估。
+- 生产级部署/安全/监控/回滚。

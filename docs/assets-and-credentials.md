@@ -13,10 +13,9 @@
 | 账号 token / refresh token / aid / VIN | 登录后的接口 | `HQ_TOKEN`、`HQ_REFRESH_TOKEN`、`HQ_AID`、`HQ_VIN` |
 | 手机号/验证码/密码/安全码 | 登录/控车 | 由使用者在运行时输入或通过环境变量提供 |
 
-**仓库不提供** App 默认客户端证书、CA 链、用户证书/私钥、证书密码或任何账号数据。  
-请仅使用你合法拥有/获授权使用的证书与账号；不要使用他人的证书或账号。
+**仓库不提供** App 默认客户端证书、CA 链、用户证书/私钥、证书密码或任何账号数据。
 
-**本地私有副本/资产包**（不随 public 仓库发布）可以把 App 默认证书、CA、`pfx.pass`、`device_id` 放到 `sdk/certs/`（ignored），SDK 会自动加载；详见 [`sdk/certs/README.md`](../sdk/certs/README.md)。不要把私有资产包提交到 public GitHub；如果用于 private 仓库，请自行评估并确认 Git 历史中无泄露。
+**本地私有副本/资产包**可以把 App 默认证书、CA、`pfx.pass`、`device_id` 放到 `sdk/certs/`（ignored），SDK 会自动加载；详见 [`sdk/certs/README.md`](../sdk/certs/README.md)。
 
 相关文档：
 
@@ -49,7 +48,3 @@
 - 不把敏感文件放进 git、截图、issue、日志或聊天；
 - `.gitignore` 已排除常见敏感文件类型，但**不要依赖它代替人工检查**；
 - 推送前运行 secret 扫描并人工 review。
-
-## 4. 合法来源
-
-证书/rootkey 可能来自你自有设备、你自己安装的 App、厂商测试资产或你自己的实验室配置。请确认你有权提取、使用、修改和测试这些资产；因使用他人资产或未授权设备造成的后果由使用者承担。

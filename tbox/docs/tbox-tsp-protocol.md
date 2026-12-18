@@ -1,7 +1,5 @@
 ﻿# T-Box ↔ TSP 协议逆向（第一轮）
 
-> **仓库路径说明**：本文中 `re\...`、`D:\桌面\...` 等为原始分析工作区路径，未随本仓库发布；可运行代码见仓库 `sdk/`、`tbox/`，原始反编译/Ghidra 工程不在仓库内。
-
 > 分析日期：2026-12-18；对象：`D:\桌面\TBOX\update.zip`（= `D:\GongJu\.tmp\tbox_fw\` 已解包固件）
 > 方法：Ghidra 12.2 headless（`re\tbox_ghidra` 工程）+ 动态符号表 + 静态字符串/常量分析；只读分析。
 > 产出：本文档、`tbox/docs/tbox-tsp-mock.md`、`re\out\tbox-decomp\`、`re\out\tbox-msg\`、`re\out\tbox-msg2\`、`re\out\tbox-auth\`、`re\out\tbox-frame\`、`tbox/legacy-js/tbox_telematics_crypt.js`、`tbox/legacy-js/tbox_tsp_proto.js`、`tbox/legacy-js/tbox_mock_tsp.js`、`tbox/legacy-js/tbox_tsp_selftest.js`、`tbox/legacy-js/emulate_nts.py`。
@@ -281,7 +279,7 @@ node tbox_telematics_crypt.js set telematics.ini our.tsp.example.com 203.0.113.1
 
 - **协议/配置层面：可以开始做**（自建 mock TSP、重定向 T-Box）；
 - **实际可用：取决于能否拿到/设置 rootkey 和写 T-Box 文件**；这两步不解决，T-Box 不会接受我们的服务端，也不会连到我们；
-- 如果只是要**远程控车**，现有“我们的服务器 → 官方 TSP2”代理方案仍然是最快、最稳的路线；换 T-Box 官方云属于车联网固件级改造，风险和合规成本都高，建议只在自有车辆/实验台架做验证。
+- 如果只是要**远程控车**，现有“我们的服务器 → 官方 TSP2”代理方案仍然是最快、最稳的路线；换 T-Box 官方云属于车联网固件级改造。
 
 ## 7.5 mock TSP 服务端（已实现）
 

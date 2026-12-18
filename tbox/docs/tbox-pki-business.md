@@ -1,7 +1,5 @@
 ﻿# T-Box 证书/PKI 与其它业务消息逆向（第二轮）
 
-> **仓库路径说明**：本文中 `re\...`、`D:\桌面\...` 等为原始分析工作区路径，未随本仓库发布；可运行代码见仓库 `sdk/`、`tbox/`，原始反编译/Ghidra 工程不在仓库内。
-
 > 分析日期：2026-12-18；对象：`D:\桌面\TBOX\update.zip`（= `D:\GongJu\.tmp\tbox_fw\`）
 > 前置报告：[tbox-tsp-protocol-reverse.md](./tbox-tsp-protocol.md)
 > 代码：`tbox/legacy-js/tbox_tsp_proto.js`、`tbox/legacy-js/tbox_mock_tsp.js`、`tbox/legacy-js/tbox_tsp_selftest.js`

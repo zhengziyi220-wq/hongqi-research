@@ -1,7 +1,5 @@
 ﻿# 红旗 3048 车机包分析（D:\Work\3048）
 
-> **仓库路径说明**：本文中 `D:\桌面\...`/`re\...` 等为原始分析工作区路径，未随本仓库发布；反编译产物/原始包不在仓库内。
-
 > 分析日期：2026-12-18；只读分析，未修改 `D:\Work\3048` 内任何文件。
 > 目的：判断车机包内有哪些云/T-Box/证书/密钥线索，以及能否据此“换掉官方云”。
 > 证据路径如无特别说明，均相对 `D:\Work\3048\`。
@@ -137,7 +135,7 @@
 1. **确认 T-Box 对应关系**：`D:\GongJu\.tmp\tbox_fw` 的 T-Box 是否就是 3048 这台车用的？它的符号路径是 `TBOX/HS5`，车机是 3048；若不同，请提供 3048 的 T-Box 固件/设备 dump。
 2. **如果目标是控车云**：
    - 最现实：继续用现有代理方案（我们的服务器 → `fawtsp-appgw.faw.cn`），不需要动 T-Box；
-   - 若坚持“车机/T-Box 直连我们服务器”：需要 T-Box firmware + 设备访问（串口/ADB/SSH/Telnet/DBus），先确认 T-Box 的 `telematics*.ini` 解密与 `tsp.cer` 来源，再评估能否改连接目标与信任链；风险/合规需自行评估。
+   - 若坚持“车机/T-Box 直连我们服务器”：需要 T-Box firmware + 设备访问（串口/ADB/SSH/Telnet/DBus），先确认 T-Box 的 `telematics*.ini` 解密与 `tsp.cer` 来源，再评估能否改连接目标与信任链。
 3. **如果目标是车机云（IVI）改到我们服务器**：
    - 可从 `QisiTspService` + `QisiAccountService` 入手，补齐 `auth/userLogin`、`auth/token` 等接口清单；
    - 需要改车机 DNS/hosts/CA 或直接 patch `QisiTspService` 的 baseUrl（之前 `work/tspservice` 的 `AndroidNetHelper` 就是类似测试改动）；

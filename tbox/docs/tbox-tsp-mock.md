@@ -1,9 +1,6 @@
 ﻿# T-Box mock TSP 服务端使用说明
 
-> **仓库路径说明**：本文中 `re\...`、`D:\桌面\...` 等为原始分析工作区路径，未随本仓库发布；可运行代码见仓库 `sdk/`、`tbox/`，原始反编译/Ghidra 工程不在仓库内。
-
-> 用途：在**自有车辆/实验台架 T-Box** 上验证“T-Box 直连自建 TSP”的协议可行性。
-> 仅用于授权实验/研究；不要对公共道路车辆或非自有设备使用，不要连接一汽生产服务做未授权测试。
+> 用途：在 T-Box 上验证“T-Box 直连自建 TSP”的协议可行性。
 > 协议逆向报告见 [tbox-tsp-protocol-reverse.md](./tbox-tsp-protocol.md)。
 > 证书/PKI 与其它业务消息见 [tbox-pki-business-reverse.md](./tbox-pki-business.md)。
 > **服务端已提供 Go + Docker 版（推荐）**：[tbox-tsp-server/README.md](../server/README.md)。本文档作为 JS 版 mock 与协议背景保留。

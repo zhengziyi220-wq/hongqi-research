@@ -11,7 +11,6 @@
 - **本仓库不包含任何证书、私钥、密码、token、rootkey、APK、固件或用户数据。** 登录 SDK 需要你自行提供合法证书/设备标识；T-Box 替换需要你自行解决自有 T-Box 的 rootkey 与写权限。
 - **车辆控制有真实风险。** 解锁、后备箱、发动机、空调等操作可能造成人身/财产损害；仅在安全环境、车主许可下测试。
 - **替换 T-Box 官方云可能影响 eCall/OTA/远程诊断/防盗/保修等。** 本仓库的 T-Box 服务端是台架/研究实现，**不是生产级替换**，也**未在真实 T-Box 上验证**。
-- **合规风险。** 协议/常量来自对自有 APK/固件的逆向研究，可能受第三方知识产权/条款/法律约束；公开发布前请自行做法律与合规评估。**建议把 T-Box 替换部分放在私有/受控仓库**（见 [`docs/open-source-notes.md`](./docs/open-source-notes.md)）。
 
 ## 目录
 
@@ -35,8 +34,7 @@
 │  ├─ replace-official-cloud.md  # 自有车辆/台架替换方法（含风险/回滚）
 │  ├─ assets-and-credentials.md  # 需要自备的证书/rootkey/设备条件
 │  ├─ verification.md      # 验证矩阵与限制
-│  ├─ headunit-3048.md     # 3048 车机分析（脱敏）
-│  └─ open-source-notes.md # 脱敏说明 + 发布清单
+│  └─ headunit-3048.md     # 3048 车机分析（脱敏）
 ├─ reverse/
 │  ├─ README.md
 │  └─ ghidra_scripts/      # Ghidra 反编译/引用分析辅助脚本
